@@ -3,49 +3,52 @@
 <head>
 <title>Avh Budget App</title>
 <style>
-body { font-family: Arial; text-align: center; background: #f2f2f2; padding: 20px; }
-input { padding: 8px; width: 200px; }
-h1 { color: #2a7a5b; }
+  body { font-family: Arial; text-align: center; background: #f2f2f2; padding: 20px; }
+  .card { background: white; max-width: 400px; margin: auto; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  input { padding: 10px; width: 200px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+  h1 { color: #2a7a5b; }
+  h2 { margin-bottom: 5px; }
+  label { display: block; margin: 12px 0; font-weight: bold; }
+  #profit { font-size: 28px; }
+  .green { color: #2a7a5b; }
+  .red { color: #d32f2f; }
+  .margin { color: #666; font-size: 14px; }
 </style>
 </head>
 <body>
+<div class="card">
+  <h1>Avh Budget App</h1>
 
-<h1>Avh Budget App</h1>
+  <h2>Revenue</h2>
+  <label>Rooms Revenue: <br><input type="number" id="rooms" value="0"></label>
+  <label>Food Revenue: <br><input type="number" id="food" value="0"></label>
+  <label>Beverage Revenue: <br><input type="number" id="beverage" value="0"></label>
+  <label>Other Revenue: <br><input type="number" id="other" value="0"></label>
 
-<h2>Revenue</h2>
-Rooms Revenue: <input type="number" id="rooms" value="0"><br><br>
-Food Revenue: <input type="number" id="food" value="0"><br><br>
-Beverage Revenue: <input type="number" id="beverage" value="0"><br><br>
-Other Revenue: <input type="number" id="other" value="0"><br><br>
+  <h2>Expenses</h2>
+  <label>Total Expenses: <br><input type="number" id="expenses" value="0"></label>
 
-<h2>Expenses</h2>
-Total Expenses: <input type="number" id="expenses" value="0"><br><br>
-
-<hr>
-<h2>Total Revenue: <span id="totalRevenue">0</span></h2>
-<h2>Profit: <span id="profit">0</span></h2>
+  <hr>
+  <h2>Total Revenue: <span id="totalRevenue">₱0</span></h2>
+  <h2>Profit: <span id="profit">₱0</span></h2>
+  <p class="margin" id="margin"></p>
+</div>
 
 <script>
-function calculate() {
-  let rooms = Number(document.getElementById("rooms").value) || 0;
-  let food = Number(document.getElementById("food").value) || 0;
-  let beverage = Number(document.getElementById("beverage").value) || 0;
-  let other = Number(document.getElementById("other").value) || 0;
-  let expenses = Number(document.getElementById("expenses").value) || 0;
-  let total = rooms + food + beverage + other;
-  let profit = total - expenses;
-  document.getElementById("totalRevenue").textContent = total;
-  document.getElementById("profit").textContent = profit;
-}
-document.getElementById("rooms").addEventListener("input", calculate);
-document.getElementById("food").addEventListener("input", calculate);
-document.getElementById("beverage").addEventListener("input", calculate);
-document.getElementById("other").addEventListener("input", calculate);
-document.getElementById("expenses").addEventListener("input", calculate);
-calculate();
-</script>
+  function format(n) {
+    return "₱" + n.toLocaleString("en-PH", { minimumFractionDigits: 2 });
+  }
 
-</body>
-</html>';document.getElementById('b-'+x).classList.remove('on')});document.getElementById('p-'+p).style.display='block';document.getElementById('b-'+p).classList.add('on');update()}
-calc();
-</script></body></html>
+  function calculate() {
+    let rooms = Number(document.getElementById("rooms").value) || 0;
+    let food = Number(document.getElementById("food").value) || 0;
+    let beverage = Number(document.getElementById("beverage").value) || 0;
+    let other = Number(document.getElementById("other").value) || 0;
+    let expenses = Number(document.getElementById("expenses").value) || 0;
+
+    let total = rooms + food + beverage + other;
+    let profit = total - expenses;
+    let margin = total > 0 ? (profit / total * 100).toFixed(1) : 0;
+
+    let profitEl = document.getElementById("profit");
+    profitEl.textContent = format(profit);
